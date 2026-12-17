@@ -229,4 +229,4 @@ Os dados enviados são validados com Zod antes de chegar ao banco (por exemplo: 
 
 ## Autor
 
-Projeto desenvolvido por [lipegoms](https://github.com/lipegoms) como atividade de Full Stack.
+Projeto desenvolvido por [Filipe Gomes](https://github.com/lipegoms) como atividade de Full Stack.
