@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Estudos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Gerenciador de Estudos</h1>
+        <p class="subtitulo">Organize instituições, matérias e tarefas em um só lugar</p>
+
+        <!-- Abas de navegação -->
+        <nav class="abas">
+            <button type="button" class="aba ativa" data-aba="secao-visao-geral">Visão geral</button>
+            <button type="button" class="aba" data-aba="secao-instituicoes">Instituições</button>
+            <button type="button" class="aba" data-aba="secao-materias">Matérias</button>
+            <button type="button" class="aba" data-aba="secao-tarefas">Tarefas</button>
+        </nav>
+
+        <!-- Mensagens de carregamento e de erro -->
+        <p id="mensagem-status" class="status"></p>
+
+        <!-- Visão geral: instituição > matérias > tarefas -->
+        <section id="secao-visao-geral" class="secao">
+            <h2>Visão geral</h2>
+            <div id="lista-visao-geral"></div>
+        </section>
+
+        <!-- Instituições -->
+        <section id="secao-instituicoes" class="secao oculto">
+            <h2>Instituições</h2>
+
+            <form id="form-instituicao" class="formulario">
+                <h3 id="titulo-form-instituicao">Nova instituição</h3>
+
+                <div class="campo">
+                    <label for="input-instituicao-nome">Nome:</label>
+                    <input type="text" id="input-instituicao-nome" maxlength="100" placeholder="Ex: Senai" required>
+                </div>
+
+                <div class="campo">
+                    <label for="select-instituicao-tipo">Tipo:</label>
+                    <select id="select-instituicao-tipo" required>
+                        <option value="CURSO">Curso</option>
+                        <option value="FACULDADE">Faculdade</option>
+                        <option value="AUTODIDATA">Autodidata (estudo por conta própria)</option>
+                    </select>
+                </div>
+
+                <div class="botoes-form">
+                    <button type="submit" class="btn-salvar">Salvar instituição</button>
+                    <button type="button" id="btn-cancelar-instituicao" class="btn-cancelar oculto">Cancelar edição</button>
+                </div>
+            </form>
+
+            <div id="lista-instituicoes" class="grade"></div>
+        </section>
+
+        <!-- Matérias -->
+        <section id="secao-materias" class="secao oculto">
+            <h2>Matérias</h2>
+
+            <form id="form-materia" class="formulario">
+                <h3 id="titulo-form-materia">Nova matéria</h3>
+
+                <div class="campo">
+                    <label for="input-materia-nome">Nome:</label>
+                    <input type="text" id="input-materia-nome" maxlength="100" placeholder="Ex: Lógica de Programação" required>
+                </div>
+
+                <div class="campo">
+                    <label for="input-materia-professor">Professor (opcional):</label>
+                    <input type="text" id="input-materia-professor" maxlength="100" placeholder="Ex: Carlos">
+                </div>
+
+                <div class="campo">
+                    <label for="select-materia-instituicao">Instituição:</label>
+                    <select id="select-materia-instituicao" required>
+                        <option value="">Selecione a instituição...</option>
+                    </select>
+                </div>
+
+                <div class="botoes-form">
+                    <button type="submit" class="btn-salvar">Salvar matéria</button>
+                    <button type="button" id="btn-cancelar-materia" class="btn-cancelar oculto">Cancelar edição</button>
+                </div>
+            </form>
+
+            <div id="lista-materias" class="grade"></div>
+        </section>
+
+        <!-- Tarefas -->
+        <section id="secao-tarefas" class="secao oculto">
+                        <h2>Tarefas</h2>
+
+            <form id="form-tarefa" class="formulario">
+                <h3 id="titulo-form-tarefa">Nova tarefa</h3>
+
+                <div class="campo">
+                    <label for="input-tarefa-titulo">Título:</label>
+                    <input type="text" id="input-tarefa-titulo" maxlength="150" placeholder="Ex: Lista de exercícios 1" required>
+                </div>
+
+                <div class="campo">
+                    <label for="input-tarefa-descricao">Descrição (opcional):</label>
+                    <textarea id="input-tarefa-descricao" maxlength="2000" placeholder="Detalhes da tarefa..."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="select-tarefa-materia">Matéria:</label>
+                    <select id="select-tarefa-materia" required>
+                        <option value="">Selecione a matéria...</option>
+                    </select>
+                </div>
+
+                <div class="linha">
+                    <div class="campo">
+                        <label for="select-tarefa-tipo">Tipo:</label>
+                        <select id="select-tarefa-tipo">
+                            <option value="ATIVIDADE">Atividade</option>
+                            <option value="PROVA">Prova</option>
+                            <option value="ESTUDO">Estudo</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="select-tarefa-prioridade">Prioridade:</label>
+                        <select id="select-tarefa-prioridade">
+                            <option value="BAIXA">Baixa</option>
+                            <option value="MEDIA">Média</option>
+                            <option value="ALTA">Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="select-tarefa-status">Status:</label>
+                        <select id="select-tarefa-status">
+                            <option value="PENDENTE">Pendente</option>
+                            <option value="EM_ANDAMENTO">Em andamento</option>
+                            <option value="CONCLUIDA">Concluída</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="input-tarefa-data">Data de entrega:</label>
+                        <input type="date" id="input-tarefa-data">
+                    </div>
+                </div>
+
+                <div class="botoes-form">
+                    <button type="submit" class="btn-salvar">Salvar tarefa</button>
+                    <button type="button" id="btn-cancelar-tarefa" class="btn-cancelar oculto">Cancelar edição</button>
+                </div>
+            </form>
+
+            <div id="lista-tarefas"></div>
+        </section>
+    </main>
+
+    <!-- A ordem importa: api.js primeiro, depois app.js -->
+    <script src="js/api.js"></script>
+    <script src="js/formularios.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

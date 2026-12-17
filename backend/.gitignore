@@ -1,0 +1,5 @@
+node_modules
+# Mantém as variáveis de ambiente (senha do banco) fora do Git
+.env
+
+/generated/prisma

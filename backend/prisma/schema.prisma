@@ -1,0 +1,73 @@
+// Schema do Gerenciador de Estudos
+// Relações 1:N: Instituicao -> Materia -> Tarefa
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== ENUMS ====================
+
+enum TipoInstituicao {
+  FACULDADE
+  CURSO
+  AUTODIDATA
+}
+
+enum TipoTarefa {
+  ATIVIDADE
+  PROVA
+  ESTUDO
+}
+
+enum Prioridade {
+  BAIXA
+  MEDIA
+  ALTA
+}
+
+enum Status {
+  PENDENTE
+  EM_ANDAMENTO
+  CONCLUIDA
+}
+
+// ==================== TABELAS ====================
+
+model Instituicao {
+  id       Int             @id @default(autoincrement())
+  nome     String          @unique @db.VarChar(100)
+  tipo     TipoInstituicao
+  materias Materia[]
+
+  @@map("instituicoes")
+}
+
+model Materia {
+  id            Int         @id @default(autoincrement())
+  nome          String      @db.VarChar(100)
+  professor     String?     @db.VarChar(100)
+  instituicaoId Int
+  instituicao   Instituicao @relation(fields: [instituicaoId], references: [id], onDelete: Cascade)
+  tarefas       Tarefa[]
+
+  @@map("materias")
+}
+
+model Tarefa {
+  id          Int        @id @default(autoincrement())
+  titulo      String     @db.VarChar(150)
+  descricao   String?    @db.Text
+  tipo        TipoTarefa @default(ATIVIDADE)
+  prioridade  Prioridade @default(BAIXA)
+  status      Status     @default(PENDENTE)
+  dataEntrega DateTime?
+  materiaId   Int
+  materia     Materia    @relation(fields: [materiaId], references: [id], onDelete: Cascade)
+
+  @@map("tarefas")
+}

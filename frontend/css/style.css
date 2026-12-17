@@ -1,0 +1,410 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eef2f7;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px;
+}
+
+h1 {
+    color: #2c3e50;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #2c3e50;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.oculto {
+    display: none;
+}
+
+/* ================== ABAS ================== */
+
+.abas {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.aba {
+    padding: 10px 16px;
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.aba:hover {
+    background-color: #d5dbdf;
+}
+
+.aba.ativa {
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+/* ================== MENSAGENS ================== */
+
+/* A mensagem fica fixa no topo enquanto a página rola */
+.status {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background-color: #ffffff;
+    padding: 4px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #7f8c8d;
+    min-height: 28px;
+    margin-bottom: 10px;
+}
+
+.status.erro {
+    color: #e74c3c;
+}
+
+.vazio {
+    color: #7f8c8d;
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+/* ================== CARDS ================== */
+
+.card {
+    background-color: #f8f9fa;
+    border: 2px solid #ecf0f1;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.card h3 {
+    color: #2c3e50;
+    font-size: 18px;
+}
+
+.detalhe {
+    color: #555555;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Lista de cards em colunas: a quantidade de colunas se ajusta à largura da tela */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.grade .card {
+    margin-bottom: 0;
+}
+
+/* ================== MATÉRIAS (dentro da visão geral) ================== */
+
+.materia {
+    background-color: #ffffff;
+    border: 1px solid #ecf0f1;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.materia h4 {
+    color: #34495e;
+    font-size: 15px;
+}
+
+.progresso {
+    color: #7f8c8d;
+    font-size: 12px;
+    margin: 3px 0 4px 0;
+}
+
+/* ================== TAREFAS ================== */
+
+.tarefa {
+    background-color: #f8f9fa;
+    border-left: 4px solid #3498db;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-top: 8px;
+}
+
+.tarefa.concluida {
+    border-left-color: #27ae60;
+    opacity: 0.7;
+}
+
+.tarefa.concluida .tarefa-titulo {
+    text-decoration: line-through;
+}
+
+.tarefa-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tarefa-titulo {
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.tarefa-origem {
+    color: #7f8c8d;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.tarefa-descricao {
+    color: #555555;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.tarefa-rodape {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.tarefa-data {
+    color: #7f8c8d;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+/* ================== SELOS (etiquetas coloridas) ================== */
+
+.selo {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #ecf0f1;
+    color: #2c3e50;
+}
+
+/* Tipo da instituição */
+.selo-faculdade { background-color: #d6eaf8; color: #1b4f72; }
+.selo-curso { background-color: #fdebd0; color: #7e5109; }
+.selo-autodidata { background-color: #e8daef; color: #4a235a; }
+
+/* Tipo da tarefa */
+.selo-atividade { background-color: #d6eaf8; color: #1b4f72; }
+.selo-prova { background-color: #fadbd8; color: #78281f; }
+.selo-estudo { background-color: #d5f5e3; color: #145a32; }
+
+/* Prioridade */
+.selo-baixa { background-color: #ecf0f1; color: #566573; }
+.selo-media { background-color: #fcf3cf; color: #7d6608; }
+.selo-alta { background-color: #fadbd8; color: #922b21; }
+
+/* Status */
+.selo-pendente { background-color: #ecf0f1; color: #566573; }
+.selo-em_andamento { background-color: #fdebd0; color: #7e5109; }
+.selo-concluida { background-color: #d5f5e3; color: #145a32; }
+
+/* ================== FORMULÁRIOS ================== */
+
+.formulario {
+    background-color: #f8f9fa;
+    border: 2px solid #ecf0f1;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.formulario h3 {
+    color: #2c3e50;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.campo {
+    margin-bottom: 12px;
+    flex: 1 1 140px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #34495e;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bdc3c7;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2980b9;
+}
+
+textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+/* Campos lado a lado. Quando falta espaço (celular), eles passam para a linha de baixo */
+.linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.botoes-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.btn-salvar,
+.btn-cancelar {
+    padding: 10px 18px;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-salvar {
+    background-color: #27ae60;
+}
+
+.btn-salvar:hover {
+    background-color: #219150;
+}
+
+.btn-cancelar {
+    background-color: #95a5a6;
+}
+
+.btn-cancelar:hover {
+    background-color: #7f8c8d;
+}
+
+/* ================== BOTÕES DE AÇÃO (Editar, Excluir, Concluir) ================== */
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.btn-acao {
+    padding: 5px 12px;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-editar { background-color: #3498db; }
+.btn-editar:hover { background-color: #2980b9; }
+
+.btn-excluir { background-color: #e74c3c; }
+.btn-excluir:hover { background-color: #c0392b; }
+
+.btn-concluir { background-color: #27ae60; }
+.btn-concluir:hover { background-color: #219150; }
+
+.btn-reabrir { background-color: #f39c12; }
+.btn-reabrir:hover { background-color: #d68910; }
+
+/* ================== TELAS PEQUENAS  ================== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    /* As abas ocupam a largura toda, duas por linha */
+    .aba {
+        flex: 1 1 45%;
+        text-align: center;
+    }
+
+    .tarefa-data {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* Os botões do formulário ocupam a largura toda */
+    .botoes-form button {
+        flex: 1 1 100%;
+    }
+}
